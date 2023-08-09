@@ -9,6 +9,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
+        "axios": "^1.2.1",
         "@emotion/react": "^11.10.6",
         "@fullcalendar/core": "^6.1.4",
         "@fullcalendar/daygrid": "^6.1.4",
