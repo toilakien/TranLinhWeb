@@ -54,6 +54,9 @@ const Charts = lazy(() => import('../pages/Charts'));
 //product
 const AddNewProduct = lazy(() => import('../pages/Products/AddNew'));
 const ListProduct = lazy(() => import('../pages/Products/List'));
+//customer
+const ListCustomer = lazy(() => import('../pages/Customers/List'));
+
 const routes = [
     // dashboard
     {
@@ -70,7 +73,11 @@ const routes = [
         path: '/product/list',
         element: <ListProduct />,
     },
-
+    //customers
+    {
+        path: '/customer/list',
+        element: <ListCustomer />,
+    },
     // components page
     {
         path: '/components/tabs',
