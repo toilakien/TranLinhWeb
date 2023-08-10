@@ -58,19 +58,16 @@ export const JWTProvider = ({ children }: { children: ReactElement }) => {
     useEffect(() => {
         const init = async () => {
             try {
-                const accessToken = localStorage.getItem('access-token');
+                const accessToken = localStorage.getItem('tlmb_token');
+                const user = localStorage.getItem('user-information');
                 if (accessToken && verifyToken(accessToken)) {
                     setSession(accessToken);
 
-                    // const response = await getUser();
-                    // const user = response.data;
-
-                    // setUser(user);
                     dispatch({
                         type: 'LOGIN',
                         payload: {
                             isLoggedIn: true,
-                            // user
+                            user,
                         },
                     });
                 } else {
