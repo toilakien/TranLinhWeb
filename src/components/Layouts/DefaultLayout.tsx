@@ -8,8 +8,9 @@ import Header from './Header';
 import Setting from './Setting';
 import Sidebar from './Sidebar';
 import Portals from '../../components/Portals';
+import { Outlet } from 'react-router-dom';
 
-const DefaultLayout = ({ children }: PropsWithChildren) => {
+const DefaultLayout = () => {
     const themeConfig = useSelector((state: IRootState) => state.themeConfig);
     const dispatch = useDispatch();
 
@@ -90,7 +91,7 @@ const DefaultLayout = ({ children }: PropsWithChildren) => {
                         {/* END TOP NAVBAR */}
                         <Suspense>
                             <div className={`${themeConfig.animation} p-6 animate__animated`}>
-                                {children}
+                                <Outlet />
 
                                 {/* BEGIN FOOTER */}
                                 <Footer />

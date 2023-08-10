@@ -1,15 +1,11 @@
-import { createBrowserRouter } from 'react-router-dom';
-import BlankLayout from '../components/Layouts/BlankLayout';
-import DefaultLayout from '../components/Layouts/DefaultLayout';
-import { routes } from './routes';
+// THIRD-PARTY IMPORT
+import { useRoutes } from 'react-router-dom';
 
-const finalRoutes = routes.map((route) => {
-    return {
-        ...route,
-        element: route.layout === 'blank' ? <BlankLayout>{route.element}</BlankLayout> : <DefaultLayout>{route.element}</DefaultLayout>,
-    };
-});
+// VIEWS IMPORT
+import Error from '../pages/Pages/Error404';
+import MainRoutes from './MainRoutes';
+import AuthenticationRoutes from './AuthenticationRoutes';
 
-const router = createBrowserRouter(finalRoutes);
-
-export default router;
+export default function ThemeRoutes() {
+    return useRoutes([{ path: '*', element: <Error /> }, MainRoutes, AuthenticationRoutes]);
+}

@@ -3,7 +3,7 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 
 // PROJECTS IMPORT
 
-const axiosInstance = axios.create({ baseURL: process.env.REACT_APP_API_URL });
+const axiosInstance = axios.create({ baseURL: 'https://apipos.suadienthoaihaiphong.vn' });
 
 axiosInstance.interceptors.response.use(
     (response) => {
