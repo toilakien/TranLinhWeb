@@ -3,4 +3,5 @@
 // PROJECTS IMPORT
 import axiosInstance from '../utils/axios';
 
-export const getCustomer = (params: any) => axiosInstance.get('/api/users/login');
+export const getCustomerApi = () => axiosInstance.get('/api/Customer/list');
+export const getGroupCustomerApi = () => axiosInstance.get('/api/CustomerGroup/list');

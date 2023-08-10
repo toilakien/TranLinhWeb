@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import ReactDOM from 'react-dom/client'
+import ReactDOM from 'react-dom/client';
 
 // Perfect Scrollbar
 import 'react-perfect-scrollbar/dist/css/styles.css';
@@ -11,21 +11,26 @@ import './tailwind.css';
 import './i18n';
 
 // Router
-import { RouterProvider } from 'react-router-dom';
-import router from './router/index';
+import { BrowserRouter, RouterProvider } from 'react-router-dom';
 
 // Redux
 import { Provider } from 'react-redux';
 import store from './store/index';
-
-
+import { JWTProvider as AuthProvider } from './contexts/JWTContext';
+import ThemeRoutes from './router';
+import { ConfigProvider } from './contexts/ConfigContext';
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
         <Suspense>
             <Provider store={store}>
-                <RouterProvider router={router} />
+                <ConfigProvider>
+                    <BrowserRouter basename="/">
+                        <AuthProvider>
+                            <ThemeRoutes />
+                        </AuthProvider>
+                    </BrowserRouter>
+                </ConfigProvider>
             </Provider>
         </Suspense>
     </React.StrictMode>
 );
-
