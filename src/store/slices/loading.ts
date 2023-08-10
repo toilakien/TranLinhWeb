@@ -1,7 +1,7 @@
 // THIRD-PARTY IMPORT
 import { createSlice } from '@reduxjs/toolkit';
-import { useDispatch } from 'react-redux';
-const dispatch = useDispatch();
+import { dispatch } from '..';
+
 const initialState: any = {
     loading: false,
 };
