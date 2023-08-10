@@ -6,6 +6,7 @@ import { setPageTitle } from '../../store/themeConfigSlice';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import useAuth from '../../hooks/useAuth';
+import Swal from 'sweetalert2';
 const LoginBoxed = () => {
     const { login } = useAuth();
 

@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import authReducer from '../store/slices/authReducer';
 import axiosInstance from '../utils/axios';
 import { postLogin } from '../services/authenication';
+import Swal from 'sweetalert2';
 // import Loader from '~/ui-component/Loader';
 
 const initialState: any = {
@@ -53,7 +54,6 @@ const JWTContext = createContext<any>(null);
 
 export const JWTProvider = ({ children }: { children: ReactElement }) => {
     const [state, dispatch] = useReducer(authReducer, initialState);
-    console.log(state);
 
     useEffect(() => {
         const init = async () => {
@@ -101,9 +101,30 @@ export const JWTProvider = ({ children }: { children: ReactElement }) => {
     }, []);
 
     const login = async (username: string, password: string) => {
+        const showMessage = (msg: any, type: any) => {
+            const toast: any = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                customClass: { container: 'toast' },
+            });
+            toast.fire({
+                icon: type,
+                title: msg,
+                padding: '10px 20px',
+            });
+        };
         const response = await postLogin({ username, password });
         const loginJson: any = JSON.parse(response.data.data);
+        if (response.data.success === false) {
+            showMessage(response?.data?.errors[0], 'error');
+        }
         const { token, fullName, userId } = loginJson;
+        if (token) {
+            showMessage('Login successfully !', 'success');
+        }
+
         setSession(token);
         setUser({ fullName, userId });
 

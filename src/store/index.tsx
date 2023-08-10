@@ -3,12 +3,14 @@ import themeConfigSlice from './themeConfigSlice';
 
 //import reducers
 import loadingReducer from './slices/loading';
+import customerReducer from './slices/customer';
 import authReducer from './slices/authReducer';
 
 const rootReducer = combineReducers({
     themeConfig: themeConfigSlice,
     loading: loadingReducer,
     auth: authReducer,
+    customer: customerReducer,
 });
 
 const store = configureStore({

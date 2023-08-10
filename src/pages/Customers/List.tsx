@@ -1,8 +1,18 @@
 import Tippy from '@tippyjs/react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AnimateHeight from 'react-animate-height';
+import { IRootState, dispatch } from '../../store';
+import { getCustomer } from '../../store/slices/customer';
+import { useSelector } from 'react-redux';
+import { getCustomerGroup } from '../../store/slices/groupCustomer';
 
 const List = () => {
+    const { customers } = useSelector((state: IRootState) => state.customer);
+
+    useEffect(() => {
+        dispatch(getCustomer({ callback: (res: any) => {} }));
+        dispatch(getCustomerGroup({ callback: (res: any) => {} }));
+    }, []);
     const [active, setActive] = useState<any>(false);
     const tableData = [
         {
