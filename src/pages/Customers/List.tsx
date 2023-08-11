@@ -6,8 +6,11 @@ import { getCustomer } from '../../store/slices/customer';
 import { useSelector } from 'react-redux';
 import { getCustomerGroup } from '../../store/slices/groupCustomer';
 import Dropdown from '../../components/Dropdown';
+import { useNavigate } from 'react-router-dom';
+import { DataTable } from 'mantine-datatable';
 
 const List = () => {
+    const navigate = useNavigate();
     const { customers } = useSelector((state: IRootState) => state.customer);
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
 
@@ -72,7 +75,7 @@ const List = () => {
                 <div className="">
                     <h5 className="font-semibold text-xl dark:text-white-light">Customers</h5>
                 </div>
-                <button type="submit" className="btn btn-primary btn-sm">
+                <button onClick={() => navigate('/customer/add')} type="submit" className="btn btn-primary btn-sm">
                     <svg className="w-[16px] h-[16px] text-white " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
                     </svg>
@@ -83,7 +86,7 @@ const List = () => {
                 <div className="w-1/3 p-4">
                     <input id="search" type="text" placeholder="Search ...." className="form-input" />
                 </div>
-                <div className="w-1/3 p-4">
+                <div className="w-1/3 p-4 flex">
                     <div className="dropdown">
                         <Dropdown
                             // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
@@ -115,48 +118,126 @@ const List = () => {
                             </ul>
                         </Dropdown>
                     </div>
+                    <div className="dropdown">
+                        <Dropdown
+                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            button={
+                                <>
+                                    Trạng thái
+                                    <span>
+                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </>
+                            }
+                        >
+                            <ul className="!min-w-[170px]">
+                                <li>
+                                    <button type="button">Action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Another action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Something else here</button>
+                                </li>
+                                <li>
+                                    <button type="button">Separated link</button>
+                                </li>
+                            </ul>
+                        </Dropdown>
+                    </div>
+                    <div className="dropdown">
+                        <Dropdown
+                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            button={
+                                <>
+                                    Ngày tạo
+                                    <span>
+                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </>
+                            }
+                        >
+                            <ul className="!min-w-[170px]">
+                                <li>
+                                    <button type="button">Action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Another action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Something else here</button>
+                                </li>
+                                <li>
+                                    <button type="button">Separated link</button>
+                                </li>
+                            </ul>
+                        </Dropdown>
+                    </div>
+                    <div className="dropdown">
+                        <Dropdown
+                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
+                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            button={
+                                <>
+                                    Bộ lọc khác
+                                    <span>
+                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                </>
+                            }
+                        >
+                            <ul className="!min-w-[170px]">
+                                <li>
+                                    <button type="button">Action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Another action</button>
+                                </li>
+                                <li>
+                                    <button type="button">Something else here</button>
+                                </li>
+                                <li>
+                                    <button type="button">Separated link</button>
+                                </li>
+                            </ul>
+                        </Dropdown>
+                    </div>
                 </div>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>Mã khách hàng</th>
-                        <th>Tên khách hàng </th>
-                        <th>Số điện thoại </th>
-                        <th>Nhóm khách hàng </th>
-                        <th>Nợ hiện tại</th>
-                        <th>Tổng chi tiêu </th>
-                        <th>Số lượng đơn hàng</th>
-                        <th>Ngày tạo</th>
-                        <th>Trạng thái</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {customers.map((customer: any) => {
-                        return (
-                            <tr key={customer.customerId}>
-                                <td>
-                                    <input type="checkbox" className="form-checkbox" />
-                                </td>
-                                <td>{customer.customerCode}</td>
-                                <td>{customer.customerName}</td>
-                                <td>{customer.phoneNumber}</td>
-                                <td>{customer.customerGroupName}</td>
-                                <td>{customer.debt}</td>
-                                <td></td>
-                                <td></td>
-                                <td>{customer.createdDate}</td>
-                                <td>{customer.statusName}</td>
-                                {/* <td>{customer.gender}</td>
-                                <td>{customer.email}</td>
-                                <td>{customer.address}</td>
-                                <td>{customer.note}</td> */}
-                            </tr>
-                        );
-                    })}
-                </tbody>
-            </table>
+            <DataTable
+                className="whitespace-nowrap table-hover"
+                records={customers}
+                columns={[
+                    { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
+                    { accessor: 'customerName', title: 'Tên khách hàng', sortable: true },
+                    { accessor: 'email', title: 'Email', sortable: true },
+                    { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
+                    { accessor: 'debt', title: 'Nợ hiện tại', sortable: true },
+                    { accessor: 'statusName', title: 'Trạng thái', sortable: true },
+                ]}
+                highlightOnHover
+                totalRecords={100}
+                recordsPerPage={10}
+                page={1}
+                // onPageChange={(p) => setPage(p)}
+                // recordsPerPageOptions={PAGE_SIZES}
+                // onRecordsPerPageChange={setPageSize}
+                // sortStatus={sortStatus}
+                // onSortStatusChange={setSortStatus}
+                // selectedRecords={selectedRecords}
+                // onSelectedRecordsChange={setSelectedRecords}
+                minHeight={200}
+                paginationText={({ from, to, totalRecords }: any) => `Showing  ${from} to ${to} of ${totalRecords} entries`}
+            />
         </div>
     );
 };
