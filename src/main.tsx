@@ -19,6 +19,7 @@ import store from './store/index';
 import { JWTProvider as AuthProvider } from './contexts/JWTContext';
 import ThemeRoutes from './router';
 import { ConfigProvider } from './contexts/ConfigContext';
+import './assets/css/styles.css';
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
     <React.StrictMode>
         <Suspense>
