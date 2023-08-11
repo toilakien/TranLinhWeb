@@ -7,12 +7,58 @@ import { useSelector } from 'react-redux';
 import { getCustomerGroup } from '../../store/slices/groupCustomer';
 import Dropdown from '../../components/Dropdown';
 import { useNavigate } from 'react-router-dom';
-import { DataTable } from 'mantine-datatable';
+import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 
 const List = () => {
     const navigate = useNavigate();
+
     const { customers } = useSelector((state: IRootState) => state.customer);
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
+
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    // const [initialRecords, setInitialRecords] = useState(sortBy(rowData, 'id'));
+    // const [recordsData, setRecordsData] = useState(initialRecords);
+
+    const [selectedRecords, setSelectedRecords] = useState<any>([]);
+
+    const [search, setSearch] = useState('');
+    const [sortStatus, setSortStatus] = useState<DataTableSortStatus>({
+        columnAccessor: 'id',
+        direction: 'asc',
+    });
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    // useEffect(() => {
+    //     const from = (page - 1) * pageSize;
+    //     const to = from + pageSize;
+    //     setRecordsData([...initialRecords.slice(from, to)]);
+    // }, [page, pageSize, initialRecords]);
+
+    // useEffect(() => {
+    //     setInitialRecords(() => {
+    //         return rowData.filter((item) => {
+    //             return (
+    //                 item.id.toString().includes(search.toLowerCase()) ||
+    //                 item.firstName.toLowerCase().includes(search.toLowerCase()) ||
+    //                 item.lastName.toLowerCase().includes(search.toLowerCase()) ||
+    //                 item.email.toLowerCase().includes(search.toLowerCase()) ||
+    //                 item.phone.toLowerCase().includes(search.toLowerCase())
+    //             );
+    //         });
+    //     });
+    //     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // }, [search]);
+
+    // useEffect(() => {
+    //     const data = sortBy(initialRecords, sortStatus.columnAccessor);
+    //     setInitialRecords(sortStatus.direction === 'desc' ? data.reverse() : data);
+    //     // eslint-disable-next-line react-hooks/exhaustive-deps
+    // }, [sortStatus]);
 
     useEffect(() => {
         dispatch(getCustomer({ callback: (res: any) => {} }));
@@ -228,13 +274,13 @@ const List = () => {
                 totalRecords={100}
                 recordsPerPage={10}
                 page={1}
-                // onPageChange={(p) => setPage(p)}
-                // recordsPerPageOptions={PAGE_SIZES}
-                // onRecordsPerPageChange={setPageSize}
-                // sortStatus={sortStatus}
-                // onSortStatusChange={setSortStatus}
-                // selectedRecords={selectedRecords}
-                // onSelectedRecordsChange={setSelectedRecords}
+                onPageChange={(p) => setPage(p)}
+                recordsPerPageOptions={PAGE_SIZES}
+                onRecordsPerPageChange={setPageSize}
+                sortStatus={sortStatus}
+                onSortStatusChange={setSortStatus}
+                selectedRecords={selectedRecords}
+                onSelectedRecordsChange={setSelectedRecords}
                 minHeight={200}
                 paginationText={({ from, to, totalRecords }: any) => `Showing  ${from} to ${to} of ${totalRecords} entries`}
             />

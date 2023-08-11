@@ -34,25 +34,20 @@ const LoginBoxed = () => {
     return (
         <div className="flex justify-center items-center min-h-screen bg-cover bg-center bg-[url('/assets/images/map.svg')] dark:bg-[url('/assets/images/map-dark.svg')]">
             <div className="panel sm:w-[480px] m-6 max-w-lg w-full">
-                <h2 className="font-bold text-2xl mb-3">Sign In</h2>
-                <p className="mb-7">Enter your email and password to login</p>
+                <h2 className="font-bold text-2xl mb-3">Đăng nhập</h2>
+                <p className="mb-7">Nhập tài khoản và mật khẩu để đăng nhập</p>
                 <form className="space-y-5" onSubmit={formik.handleSubmit}>
                     <div>
-                        <label htmlFor="email">Email</label>
+                        <label htmlFor="email">Tài khoản</label>
                         <input name="username" onChange={formik.handleChange} id="email" type="text" className="form-input" placeholder="Enter Email" />
                     </div>
                     <div>
-                        <label htmlFor="password">Password</label>
+                        <label htmlFor="password">Mật khẩu</label>
                         <input name="password" onChange={formik.handleChange} id="password" type="password" className="form-input" placeholder="Enter Password" />
                     </div>
-                    <div>
-                        <label className="cursor-pointer">
-                            <input type="checkbox" className="form-checkbox" />
-                            <span className="text-white-dark">Subscribe to weekly newsletter</span>
-                        </label>
-                    </div>
+
                     <button type="submit" className="btn btn-primary w-full">
-                        SIGN IN
+                        Đăng nhập
                     </button>
                 </form>
                 <div className="relative my-7 h-5 text-center before:w-full before:h-[1px] before:absolute before:inset-0 before:m-auto before:bg-[#ebedf2] dark:before:bg-[#253b5c]">
@@ -126,12 +121,6 @@ const LoginBoxed = () => {
                         </button>
                     </li>
                 </ul>
-                <p className="text-center">
-                    Dont&apos;t have an account ?
-                    <Link to="/auth/boxed-signup" className="font-bold text-primary hover:underline ltr:ml-1 rtl:mr-1">
-                        Sign Up
-                    </Link>
-                </p>
             </div>
         </div>
     );
