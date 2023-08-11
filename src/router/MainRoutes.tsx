@@ -59,6 +59,7 @@ const AddNewProduct = lazy(() => import('../pages/Products/AddNew'));
 const ListProduct = lazy(() => import('../pages/Products/List'));
 //customer
 const ListCustomer = lazy(() => import('../pages/Customers/List'));
+const AddCustomer = lazy(() => import('../pages/Customers/AddNew'));
 
 const MainRoutes = {
     path: '/',
@@ -87,6 +88,10 @@ const MainRoutes = {
         {
             path: '/customer/list',
             element: <ListCustomer />,
+        },
+        {
+            path: '/customer/add',
+            element: <AddCustomer />,
         },
         // components page
         {
