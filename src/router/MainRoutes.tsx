@@ -60,6 +60,11 @@ const ListProduct = lazy(() => import('../pages/Products/List'));
 //customer
 const ListCustomer = lazy(() => import('../pages/Customers/List'));
 
+//repairVotes
+
+const RepairVotes = lazy(() => import('../pages/RepairVote/List'));
+const AddRepairVotes = lazy(() => import('../pages/RepairVote/Add'));
+
 const MainRoutes = {
     path: '/',
     element: (
@@ -87,6 +92,15 @@ const MainRoutes = {
         {
             path: '/customer/list',
             element: <ListCustomer />,
+        },
+        //repairVote
+        {
+            path: '/repairVote/list',
+            element: <RepairVotes />,
+        },
+        {
+            path: '/repairVote/add',
+            element: <AddRepairVotes />,
         },
         // components page
         {
