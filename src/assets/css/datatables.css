@@ -26,7 +26,12 @@ table tr .mantine-Checkbox-root {
 .datatables .table-bordered table tbody tr td {
     @apply !border !border-solid !border-[#f6f7fa] dark:!border-[#191e3a];
 }
-
+.datatables .table-compact table thead {
+    background-color: #f6f7fa;
+}
+.datatables .table-bordered table tbody {
+    background-color: #fff;
+}
 .datatables .table-compact table thead tr th,
 .datatables .table-compact table tbody tr td {
     @apply !py-2 !px-3;

@@ -116,21 +116,18 @@ const List = () => {
         },
     ];
     return (
-        <div>
-            <div className="flex justify-between items-center bg-[#f2f9ff] p-4">
-                <div className="">
-                    <h5 className="font-semibold text-xl dark:text-white-light">Customers</h5>
-                </div>
-                <button onClick={() => navigate('/customer/add')} type="submit" className="btn btn-primary btn-sm">
+        <div className="bg-white">
+            <div className="flex justify-between items-center  p-4">
+                <button onClick={() => navigate('/customer/add')} type="submit" className="btn btn-primary btn-xl">
                     <svg className="w-[16px] h-[16px] text-white " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
                     </svg>
-                    &nbsp; Add Customer
+                    &nbsp; Thêm khách hàng mới
                 </button>
             </div>
-            <div className="flex w-full justify-between items-center">
-                <div className="w-1/3 p-4">
-                    <input id="search" type="text" placeholder="Search ...." className="form-input" />
+            <div className="flex w-full justify-between items-center mb-2">
+                <div className="w-2/4 p-4">
+                    <input id="search" type="text" placeholder="Tìm kiếm theo mã khách hàng ,tên khách hàng ,số điện thoại" className="form-input" />
                 </div>
                 <div className="w-1/3 p-4 flex">
                     <div className="dropdown">
@@ -282,7 +279,7 @@ const List = () => {
                 selectedRecords={selectedRecords}
                 onSelectedRecordsChange={setSelectedRecords}
                 minHeight={200}
-                paginationText={({ from, to, totalRecords }: any) => `Showing  ${from} to ${to} of ${totalRecords} entries`}
+                paginationText={({ from, to, totalRecords }: any) => `Hiện thị  ${from} - ${to} của ${totalRecords} `}
             />
         </div>
     );
