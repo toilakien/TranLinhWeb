@@ -2,7 +2,7 @@ import React from 'react';
 
 const AddNew = () => {
     return (
-        <div className="bg-white">
+        <div className="bg-white panel p-0">
             <div className="flex justify-between items-center bg-[#f2f9ff] p-4">
                 <div className="">
                     <h5 className="font-semibold text-xl dark:text-white-light">Thêm mới khách hàng</h5>
@@ -51,19 +51,23 @@ const AddNew = () => {
                     <div className="flex items-center justify-between mb-5 pb-2 ">
                         <h5 className="font-semibold text-lg dark:text-white-light">Thông tin bổ sung</h5>
                     </div>
-                    <div className="flex flex-wrap ">
+                    <div className="flex flex-wrap w-full">
                         <div className="p-2 w-1/2">
                             <label htmlFor="maKh">Giới tính</label>
                             <input id="maKh" type="text" placeholder="34" className="form-input" required />
                         </div>
-                        <div className="p-2 w-1/2">
-                            <label htmlFor="nhomKh">Ghi chú</label>
-                            <input id="nhomKh" type="text" placeholder="Kh1" className="form-input" required />
+                        <div className="p-2 w-1/2 relative">
+                            <label htmlFor="note" className="ltr:mr-2 rtl:ml-2 w-1/3 mb-0">
+                                Ghi chú
+                            </label>
+                            <textarea id="note" name="note" className="form-input absolute h-28 mt-2 flex-1" placeholder="Ghi chú" />
                         </div>
-                        <div className="p-2 w-full">
+
+                        <div className="p-2 w-1/2">
                             <label htmlFor="ctnPhoneNumber">Ngày sinh</label>
                             <input id="ctnPhoneNumber" type="text" placeholder="0987654321" className="form-input" required />
                         </div>
+                        <div className="w-1/2 p-2"></div>
                         <div className="w-1/2 p-2">
                             <label htmlFor="ctnEmail">Mã số thuê</label>
                             <input id="ctnEmail" type="email" placeholder="name@example.com" className="form-input" required />

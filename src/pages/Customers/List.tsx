@@ -116,7 +116,7 @@ const List = () => {
         },
     ];
     return (
-        <div className="bg-white">
+        <div className="bg-white panel">
             <div className="flex justify-between items-center  p-4">
                 <button onClick={() => navigate('/customer/add')} type="submit" className="btn btn-primary btn-xl">
                     <svg className="w-[16px] h-[16px] text-white " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
@@ -129,7 +129,7 @@ const List = () => {
                 <div className="w-2/4 p-4">
                     <input id="search" type="text" placeholder="Tìm kiếm theo mã khách hàng ,tên khách hàng ,số điện thoại" className="form-input" />
                 </div>
-                <div className="w-1/3 p-4 flex">
+                <div className="w-2/4 p-4 flex justify-end">
                     <div className="dropdown">
                         <Dropdown
                             // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
@@ -225,7 +225,6 @@ const List = () => {
                     </div>
                     <div className="dropdown">
                         <Dropdown
-                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
                             btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
                             button={
                                 <>
@@ -256,31 +255,33 @@ const List = () => {
                     </div>
                 </div>
             </div>
-            <DataTable
-                className="whitespace-nowrap table-hover"
-                records={customers}
-                columns={[
-                    { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
-                    { accessor: 'customerName', title: 'Tên khách hàng', sortable: true },
-                    { accessor: 'email', title: 'Email', sortable: true },
-                    { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
-                    { accessor: 'debt', title: 'Nợ hiện tại', sortable: true },
-                    { accessor: 'statusName', title: 'Trạng thái', sortable: true },
-                ]}
-                highlightOnHover
-                totalRecords={100}
-                recordsPerPage={10}
-                page={1}
-                onPageChange={(p) => setPage(p)}
-                recordsPerPageOptions={PAGE_SIZES}
-                onRecordsPerPageChange={setPageSize}
-                sortStatus={sortStatus}
-                onSortStatusChange={setSortStatus}
-                selectedRecords={selectedRecords}
-                onSelectedRecordsChange={setSelectedRecords}
-                minHeight={200}
-                paginationText={({ from, to, totalRecords }: any) => `Hiện thị  ${from} - ${to} của ${totalRecords} `}
-            />
+            <div className="datatables">
+                <DataTable
+                    className={'whitespace-nowrap table-hover'}
+                    records={customers}
+                    columns={[
+                        { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
+                        { accessor: 'customerName', title: 'Tên khách hàng', sortable: true },
+                        { accessor: 'email', title: 'Email', sortable: true },
+                        { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
+                        { accessor: 'debt', title: 'Nợ hiện tại', sortable: true },
+                        { accessor: 'statusName', title: 'Trạng thái', sortable: true },
+                    ]}
+                    highlightOnHover
+                    totalRecords={100}
+                    recordsPerPage={10}
+                    page={1}
+                    onPageChange={(p) => setPage(p)}
+                    recordsPerPageOptions={PAGE_SIZES}
+                    onRecordsPerPageChange={setPageSize}
+                    sortStatus={sortStatus}
+                    onSortStatusChange={setSortStatus}
+                    selectedRecords={selectedRecords}
+                    onSelectedRecordsChange={setSelectedRecords}
+                    minHeight={200}
+                    paginationText={({ from, to, totalRecords }: any) => `Hiện thị  ${from} - ${to} của ${totalRecords} `}
+                />
+            </div>
         </div>
     );
 };
