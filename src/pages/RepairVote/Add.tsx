@@ -140,7 +140,7 @@ const AddRepairVote = () => {
                         </div>
                     </div>
                 </div>
-                <div className="panel h-full p-0 lg:row-span-3 col-span-7 ...">
+                <div className="panel h-full p-0 lg:row-span-3 col-span-7 p-2 ...">
                     <div className="flex items-start justify-between dark:text-white-light mt-2 p-3">
                         <h5 className="font-semibold text-lg ">Thông tin phiếu</h5>
                     </div>
