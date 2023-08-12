@@ -61,7 +61,10 @@ const AddNew = () => {
                     <div className="flex flex-wrap w-full">
                         <div className="p-2 w-1/2">
                             <label htmlFor="maKh">Giới tính</label>
-                            <input id="maKh" type="text" placeholder="34" className="form-input" required />
+                            <select className="form-select form-select-option">
+                                <option value="">Nam</option>
+                                <option value="">Nữ</option>
+                            </select>
                         </div>
                         <div className="p-2 w-1/2 relative">
                             <label htmlFor="note" className="ltr:mr-2 rtl:ml-2 w-1/3 mb-0">
@@ -72,7 +75,7 @@ const AddNew = () => {
 
                         <div className="p-2 w-1/2">
                             <label htmlFor="ctnPhoneNumber">Ngày sinh</label>
-                            <input id="ctnPhoneNumber" type="text" placeholder="0987654321" className="form-input" required />
+                            <input id="ctnPhoneNumber" type="date" placeholder="0987654321" className="form-input" required />
                         </div>
                         <div className="w-1/2 p-2"></div>
                         <div className="w-1/2 p-2">
