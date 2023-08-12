@@ -1,11 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Dropdown from '../../components/Dropdown';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { IRootState } from '../../store';
 import Select from 'react-select';
 
+import { AiOutlineSave, AiOutlinePrinter } from 'react-icons/ai';
+import { Link } from 'react-router-dom';
+import { IoIosAddCircleOutline, IoIosInformationCircleOutline } from 'react-icons/io';
+
+import { GoArrowUpRight } from 'react-icons/go';
+import { RiArrowRightSLine } from 'react-icons/ri';
+
+import Tippy from '@tippyjs/react';
+import AnimateHeight from 'react-animate-height';
+import { setPageTitle } from '../../store/themeConfigSlice';
+import { DataTable } from 'mantine-datatable';
+
 const AddRepairVote = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
+
+    const [active, setActive] = useState<any>(false);
 
     const [codeArr, setCodeArr] = useState<string[]>([]);
 
@@ -22,8 +36,56 @@ const AddRepairVote = () => {
         { value: 'bumper', label: 'Ốp lưng' },
     ];
 
+    const rowData = [
+        {
+            id: 1,
+            image: 'Caroline',
+            nameService: 'tuna',
+            price: '100',
+            count: '1',
+            totalMoney: '100',
+        },
+    ];
+    const dispatch = useDispatch();
+    useEffect(() => {
+        dispatch(setPageTitle('Basic Table'));
+    });
+    const [page, setPage] = useState(1);
+    const PAGE_SIZES = [10, 20, 30, 50, 100];
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const initialRecords = rowData.slice(0, pageSize);
+    const [recordsData, setRecordsData] = useState(initialRecords);
+
+    useEffect(() => {
+        setPage(1);
+    }, [pageSize]);
+
+    useEffect(() => {
+        const from = (page - 1) * pageSize;
+        const to = from + pageSize;
+        setRecordsData(rowData.slice(from, to));
+    }, [page, pageSize]);
+
     return (
         <div>
+            <div className="grid grid-flow-col mb-4 ">
+                <div className="panel h-full xl:col-span-2 ...">
+                    <div className="flex items-center justify-between dark:text-white-light">
+                        <h5 className="font-semibold text-lg">Phiếu sửa chữa</h5>
+                        <div className="grid grid-cols-3 ltr:ml-auto rtl:mr-auto gap-3">
+                            <button type="button" className="btn btn-danger gap-2">
+                                Thanh toán
+                            </button>
+                            <button type="button" className="btn btn-success gap-2">
+                                Lưu <AiOutlineSave />
+                            </button>
+                            <button type="button" className="btn btn-primary gap-2">
+                                In <AiOutlinePrinter />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div className="grid grid-rows-2 grid-flow-col gap-4">
                 <div className="panel h-full xl:col-span-1 ...">
                     <div className="flex items-center justify-between dark:text-white-light mb-5">
@@ -212,6 +274,70 @@ const AddRepairVote = () => {
                 <div className="panel h-full xl:col-span-2 ...">
                     <div className="flex items-center justify-between dark:text-white-light mb-5">
                         <h5 className="font-semibold text-lg">Thông tin dịch vụ</h5>
+                    </div>
+
+                    <div className="flex items-center gap-2 dark:text-white-light">
+                        <h5 className="font-semibold text-lg">
+                            <input
+                                type="text"
+                                className="form-input w-[auto]"
+                                placeholder="Tìm kiếm theo tên, mã"
+                                // value={search}
+                                // onChange={(e) => setSearch(e.target.value)}
+                            />
+                        </h5>
+                        <div className="grid grid-cols-3 gap-3">
+                            <button type="button" className="flex text-[#4361EE] gap-2">
+                                <IoIosAddCircleOutline className="text-base mt-0.5" /> Thêm dịch vụ tạm <IoIosInformationCircleOutline className="text-xs" />
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-1 ltr:ml-auto rtl:mr-auto ">
+                            <button type="button" className="flex text-[#007AFF] gap-2">
+                                Danh sách phiếu xuất linh kiện <GoArrowUpRight className="text-base " />
+                            </button>
+                        </div>
+                    </div>
+                    <div className="mt-2 ">
+                        <div className="datatables">
+                            <DataTable
+                                noRecordsText="No results match your search query"
+                                highlightOnHover
+                                className="whitespace-nowrap table-hover"
+                                records={recordsData}
+                                columns={[
+                                    {
+                                        accessor: 'id',
+                                        title: 'STT',
+                                        render: () => (
+                                            <div
+                                                // className={`p-4 w-full  flex items-center text-white-dark dark:bg-[#1b2e4b] ${active === '1' ? '!text-primary' : ''}`}
+                                                className="p-4 w-full  flex items-center "
+                                                // onClick={() => setActive(!active)}
+                                            >
+                                                1
+                                                <RiArrowRightSLine className="ltr:ml-auto rtl:mr-auto text-xl cursor-pointer" />
+                                            </div>
+                                        ),
+                                    },
+                                    { accessor: 'image', title: 'Ảnh' },
+                                    { accessor: 'nameService', title: 'Tên dịch vụ' },
+                                    { accessor: 'count', title: 'Số lượng' },
+                                    { accessor: 'price', title: 'Đơn giá' },
+                                    { accessor: 'totalMoney', title: 'Thành tiền' },
+                                ]}
+                                totalRecords={rowData.length}
+                                recordsPerPage={pageSize}
+                                page={page}
+                                onPageChange={(p) => setPage(p)}
+                                recordsPerPageOptions={PAGE_SIZES}
+                                onRecordsPerPageChange={setPageSize}
+                                minHeight={200}
+                                paginationText={({ from, to, totalRecords }) => `Showing  ${from} to ${to} of ${totalRecords} entries`}
+                            />
+                            {/* <AnimateHeight duration={300} height={active === true ? 'auto' : 0}>
+                                <div>hello</div>
+                            </AnimateHeight> */}
+                        </div>
                     </div>
                 </div>
             </div>
