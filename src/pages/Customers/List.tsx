@@ -261,7 +261,7 @@ const List = () => {
                     records={customers}
                     columns={[
                         { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
-                        { accessor: 'customerName', title: 'Tên khách hàng', sortable: true },
+                        { accessor: 'customerName', title: 'Tên khách hàng', sortable: true, cellsStyle: { color: '#5772f0' } },
                         { accessor: 'email', title: 'Email', sortable: true },
                         { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
                         { accessor: 'debt', title: 'Nợ hiện tại', sortable: true },
