@@ -164,6 +164,7 @@ const ListRepairVote = () => {
                             accessor: '',
                             title: <AiFillSetting className="text-xl" />,
                             sortable: false,
+                            titleStyle: { color: '#5772f0' },
                         },
                         { accessor: 'id', title: 'Số phiếu', sortable: true },
                         { accessor: 'dateReceived', title: 'Ngày nhận', sortable: true },

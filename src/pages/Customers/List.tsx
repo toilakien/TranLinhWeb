@@ -8,6 +8,7 @@ import { getCustomerGroup } from '../../store/slices/groupCustomer';
 import Dropdown from '../../components/Dropdown';
 import { useNavigate } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
+import { AiFillSetting } from 'react-icons/ai';
 
 const List = () => {
     const navigate = useNavigate();
@@ -260,6 +261,16 @@ const List = () => {
                     className={'whitespace-nowrap table-hover'}
                     records={customers}
                     columns={[
+                        {
+                            accessor: '',
+                            title: (
+                                <button>
+                                    <AiFillSetting className="text-xl" />
+                                </button>
+                            ),
+                            sortable: false,
+                            titleStyle: { color: '#5772f0' },
+                        },
                         { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
                         { accessor: 'customerName', title: 'Tên khách hàng', sortable: true, cellsStyle: { color: '#5772f0' } },
                         { accessor: 'email', title: 'Email', sortable: true },
