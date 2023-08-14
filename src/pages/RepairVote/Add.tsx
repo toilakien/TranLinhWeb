@@ -9,17 +9,40 @@ import { Link } from 'react-router-dom';
 import { IoIosAddCircleOutline, IoIosInformationCircleOutline } from 'react-icons/io';
 
 import { GoArrowUpRight } from 'react-icons/go';
-import { RiArrowRightSLine } from 'react-icons/ri';
+import { RiArrowDownSLine, RiArrowRightSLine } from 'react-icons/ri';
 
 import Tippy from '@tippyjs/react';
-import AnimateHeight from 'react-animate-height';
 import { setPageTitle } from '../../store/themeConfigSlice';
 import { DataTable } from 'mantine-datatable';
+import { createStyles } from '@mantine/core';
 
+const useStyles = createStyles((theme) => ({
+    expandIcon: {
+        transition: 'transform 0.2s ease',
+    },
+    expandIconRotated: {
+        transform: 'rotate(90deg)',
+    },
+    employeeName: {
+        marginLeft: '20px',
+    },
+}));
 const AddRepairVote = () => {
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const [active, setActive] = useState<any>(false);
+
+    const [expandedRows, setExpandedRows] = useState<any>([]);
+
+    const toggleRowExpansion = (index: any) => {
+        if (expandedRows.includes(index)) {
+            setExpandedRows(expandedRows.filter((rowIndex: any) => rowIndex !== index));
+        } else {
+            setExpandedRows([...expandedRows, index]);
+        }
+    };
+
+    const { cx, classes } = useStyles();
 
     const [codeArr, setCodeArr] = useState<string[]>([]);
 
@@ -30,6 +53,7 @@ const AddRepairVote = () => {
             setCodeArr([...codeArr, name]);
         }
     };
+
     const options = [
         { value: 'card', label: 'Sim' },
         { value: 'memoryStick', label: 'Thẻ nhớ' },
@@ -46,6 +70,17 @@ const AddRepairVote = () => {
             totalMoney: '100',
         },
     ];
+    const PhoneData = [
+        {
+            id: 1,
+            image: 'iphone13',
+            nameService: 'iphone 13',
+            price: '130000',
+            count: '2',
+            totalMoney: '299999',
+        },
+    ];
+
     const dispatch = useDispatch();
     useEffect(() => {
         dispatch(setPageTitle('Basic Table'));
@@ -55,6 +90,8 @@ const AddRepairVote = () => {
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
     const initialRecords = rowData.slice(0, pageSize);
     const [recordsData, setRecordsData] = useState(initialRecords);
+
+    const [expandedPhone, setExpandedPhone] = useState<any>([]);
 
     useEffect(() => {
         setPage(1);
@@ -202,7 +239,7 @@ const AddRepairVote = () => {
                         </div>
                     </div>
                 </div>
-                <div className="panel h-full p-0 lg:row-span-3 col-span-7 p-2 ...">
+                <div className="panel h-full lg:row-span-3 col-span-7 p-2 ...">
                     <div className="flex items-start justify-between dark:text-white-light mt-2 p-3">
                         <h5 className="font-semibold text-lg ">Thông tin phiếu</h5>
                     </div>
@@ -308,14 +345,12 @@ const AddRepairVote = () => {
                                     {
                                         accessor: 'id',
                                         title: 'STT',
-                                        render: () => (
-                                            <div
-                                                // className={`p-4 w-full  flex items-center text-white-dark dark:bg-[#1b2e4b] ${active === '1' ? '!text-primary' : ''}`}
-                                                className="p-4 w-full  flex items-center "
-                                                // onClick={() => setActive(!active)}
-                                            >
+                                        render: (index: any, name: any) => (
+                                            <div className="p-4 w-full  flex items-center ">
                                                 1
-                                                <RiArrowRightSLine className="ltr:ml-auto rtl:mr-auto text-xl cursor-pointer" />
+                                                <button className={'ltr:ml-auto rtl:mr-auto text-xl cursor-pointer'} onClick={() => toggleRowExpansion(index)}>
+                                                    {expandedRows.includes(index) ? <RiArrowDownSLine /> : <RiArrowRightSLine />}
+                                                </button>
                                             </div>
                                         ),
                                     },
@@ -325,6 +360,22 @@ const AddRepairVote = () => {
                                     { accessor: 'price', title: 'Đơn giá' },
                                     { accessor: 'totalMoney', title: 'Thành tiền' },
                                 ]}
+                                rowExpansion={{
+                                    allowMultiple: true,
+                                    expanded: { recordIds: expandedPhone, onRecordIdsChange: setExpandedPhone },
+                                    content: ({ record }) => (
+                                        <DataTable
+                                            columns={[
+                                                { accessor: 'image', title: 'Ảnh' },
+                                                { accessor: 'nameService', title: 'Tên linh kiện' },
+                                                { accessor: 'count', title: 'Số lượng' },
+                                                { accessor: 'price', title: 'Đơn giá' },
+                                                { accessor: 'totalMoney', title: 'Thành tiền' },
+                                            ]}
+                                            records={PhoneData.filter((expanPhone: any) => expanPhone.id === record.id)}
+                                        />
+                                    ),
+                                }}
                                 totalRecords={rowData.length}
                                 recordsPerPage={pageSize}
                                 page={page}
@@ -334,9 +385,6 @@ const AddRepairVote = () => {
                                 minHeight={200}
                                 paginationText={({ from, to, totalRecords }) => `Showing  ${from} to ${to} of ${totalRecords} entries`}
                             />
-                            {/* <AnimateHeight duration={300} height={active === true ? 'auto' : 0}>
-                                <div>hello</div>
-                            </AnimateHeight> */}
                         </div>
                     </div>
                 </div>
