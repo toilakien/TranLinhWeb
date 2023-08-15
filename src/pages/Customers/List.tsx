@@ -127,10 +127,10 @@ const List = () => {
                 </button>
             </div>
             <div className="flex w-full justify-between items-center mb-2">
-                <div className="w-2/4 p-4">
+                <div className="w-1/3 p-4">
                     <input id="search" type="text" placeholder="Tìm kiếm theo mã khách hàng ,tên khách hàng ,số điện thoại" className="form-input" />
                 </div>
-                <div className="w-2/4 p-4 flex justify-end">
+                <div className="w-1/3 p-4 flex justify-end">
                     <div className="md:flex-auto ">
                         <select defaultValue="date" id="country" className="form-select text-white-dark">
                             {customerGroups &&
