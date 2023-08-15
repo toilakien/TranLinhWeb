@@ -130,97 +130,33 @@ const List = () => {
                     <input id="search" type="text" placeholder="Tìm kiếm theo mã khách hàng ,tên khách hàng ,số điện thoại" className="form-input" />
                 </div>
                 <div className="w-2/4 p-4 flex justify-end">
-                    <div className="dropdown">
-                        <Dropdown
-                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
-                            button={
-                                <>
-                                    Nhóm HK
-                                    <span>
-                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                </>
-                            }
-                        >
-                            <ul className="!min-w-[122px]">
-                                {customerGroups &&
-                                    customerGroups.map((e: any) => {
-                                        return (
-                                            <li key={e.customerGroupId}>
-                                                <button type="button">{e.customerGroupName}</button>
-                                            </li>
-                                        );
-                                    })}
-                            </ul>
-                        </Dropdown>
+                    <div className="md:flex-auto ">
+                        <select defaultValue="date" id="country" className="form-select text-white-dark">
+                            {customerGroups &&
+                                customerGroups.map((e: any) => {
+                                    return (
+                                        <option key={e.customerGroupId} value={e.customerGroupName}>
+                                            {e.customerGroupName}
+                                        </option>
+                                    );
+                                })}
+                        </select>
                     </div>
-                    <div className="dropdown">
-                        <Dropdown
-                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
-                            button={
-                                <>
-                                    Trạng thái
-                                    <span>
-                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                </>
-                            }
-                        >
-                            <ul className="!min-w-[122px]">
-                                <li>
-                                    <button type="button">Action</button>
-                                </li>
-                            </ul>
-                        </Dropdown>
+
+                    <div className="md:flex-auto ">
+                        <select defaultValue="status" id="country" className="form-select text-white-dark">
+                            <option value="status">Trạng thái</option>
+                        </select>
                     </div>
-                    <div className="dropdown">
-                        <Dropdown
-                            // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
-                            button={
-                                <>
-                                    Ngày tạo
-                                    <span>
-                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                </>
-                            }
-                        >
-                            <ul className="!min-w-[122px]">
-                                <li>
-                                    <button type="button">Action</button>
-                                </li>
-                            </ul>
-                        </Dropdown>
+                    <div className=" md:flex-auto">
+                        <select defaultValue="groupCustomer" id="country" className="form-select text-white-dark">
+                            <option value="groupCustomer">Ngày tạo</option>
+                        </select>
                     </div>
-                    <div className="dropdown">
-                        <Dropdown
-                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
-                            button={
-                                <>
-                                    Bộ lọc khác
-                                    <span>
-                                        <svg className="w-4 h-4 ltr:ml-1 rtl:mr-1 rtl:rotate-180 inline-block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M19 9L12 15L5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </span>
-                                </>
-                            }
-                        >
-                            <ul className="!min-w-[122px]">
-                                <li>
-                                    <button type="button">Action</button>
-                                </li>
-                            </ul>
-                        </Dropdown>
+                    <div className=" md:flex-auto">
+                        <select defaultValue="groupCustomer" id="country" className="form-select text-white-dark">
+                            <option value="groupCustomer">Bộ lọc khác</option>
+                        </select>
                     </div>
                 </div>
             </div>
