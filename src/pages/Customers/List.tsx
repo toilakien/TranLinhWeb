@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import moment from 'moment';
 import { Dialog, Transition } from '@headlessui/react';
-import { AiFillSetting } from 'react-icons/ai';
+import { RiSettings2Line } from 'react-icons/ri';
 const List = () => {
     const navigate = useNavigate();
     const [openCustomerForm, setOpenAddCustomerForm] = useState<any>(false);
@@ -174,7 +174,7 @@ const List = () => {
                     columns={[
                         {
                             accessor: '',
-                            title: <AiFillSetting className="text-xl text-[#4361EE] cursor-pointer" />,
+                            title: <RiSettings2Line className="text-xl text-[#4361EE] cursor-pointer" />,
                             sortable: false,
                             titleStyle: { color: '#5772f0' },
                         },
