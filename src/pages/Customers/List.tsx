@@ -11,7 +11,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { AiFillSetting } from 'react-icons/ai';
 const List = () => {
     const navigate = useNavigate();
-    const [addContactModal, setAddContactModal] = useState<any>(false);
+    const [openCustomerForm, setOpenAddCustomerForm] = useState<any>(false);
     const { customers } = useSelector((state: IRootState) => state.customer);
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
     const convertCustomers =
@@ -123,9 +123,9 @@ const List = () => {
         },
     ];
     return (
-        <div className="bg-white panel">
+        <div className="bg-white panel p-0">
             <div className="flex justify-between items-center  p-4">
-                <button onClick={() => setAddContactModal(true)} type="submit" className="btn btn-primary btn-xl">
+                <button onClick={() => setOpenAddCustomerForm(true)} type="submit" className="btn btn-primary btn-xl">
                     <svg className="w-[16px] h-[16px] text-white " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 1v16M1 9h16" />
                     </svg>
@@ -167,7 +167,7 @@ const List = () => {
                     </div>
                 </div>
             </div>
-            <div className="datatables">
+            <div className="datatables ">
                 <DataTable
                     className={'whitespace-nowrap table-hover'}
                     records={convertCustomers}
@@ -207,8 +207,8 @@ const List = () => {
                     paginationText={({ from, to, totalRecords }: any) => `Hiện thị  ${from} - ${to} của ${totalRecords} `}
                 />
             </div>
-            <Transition appear show={addContactModal} as={Fragment}>
-                <Dialog as="div" open={addContactModal} onClose={() => setAddContactModal(false)} className="relative z-50">
+            <Transition appear show={openCustomerForm} as={Fragment}>
+                <Dialog as="div" open={openCustomerForm} onClose={() => setOpenAddCustomerForm(false)} className="relative z-50">
                     <Transition.Child as={Fragment} enter="ease-out duration-300" enterFrom="opacity-0" enterTo="opacity-100" leave="ease-in duration-200" leaveFrom="opacity-100" leaveTo="opacity-0">
                         <div className="fixed inset-0 bg-[black]/60" />
                     </Transition.Child>
@@ -236,7 +236,7 @@ const List = () => {
                                                 </svg>
                                                 &nbsp; Lưu
                                             </button>
-                                            <button className="ml-8">
+                                            <button onClick={() => setOpenAddCustomerForm(false)} className="ml-8">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                                                 </svg>
