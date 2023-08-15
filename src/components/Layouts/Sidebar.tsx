@@ -174,9 +174,6 @@ const Sidebar = () => {
                                         <li>
                                             <NavLink to="/customer/list">{t('list')}</NavLink>
                                         </li>
-                                        <li>
-                                            <NavLink to="/customer/add">{t('add new')}</NavLink>
-                                        </li>
                                     </ul>
                                 </AnimateHeight>
                             </li>

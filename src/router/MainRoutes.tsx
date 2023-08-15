@@ -103,10 +103,10 @@ const MainRoutes = {
             path: '/repairVote/add',
             element: <AddRepairVotes />,
         },
-        {
-            path: '/customer/add',
-            element: <AddCustomer />,
-        },
+        // {
+        //     path: '/customer/add',
+        //     element: <AddCustomer />,
+        // },
         // components page
         {
             path: '/components/tabs',
