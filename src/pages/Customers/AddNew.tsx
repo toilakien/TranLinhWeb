@@ -28,29 +28,32 @@ const AddNew = () => {
                     </div>
                     <div className="flex flex-wrap ">
                         <div className="p-2 w-full">
-                            <label htmlFor="ctnCustomerName">Customer Name </label>
-                            <input id="ctnCustomerName" type="CustomerName" placeholder="kienle" className="form-input" required />
+                            <label htmlFor="ctnCustomerName">Tên khách hàng </label>
+                            <input id="ctnCustomerName" type="CustomerName" placeholder="Nhập tên khách hàng" className="form-input" required />
                         </div>
                         <div className="p-2 w-1/2">
                             <label htmlFor="maKh">Mã khách hàng</label>
-                            <input id="maKh" type="text" placeholder="34" className="form-input" required />
+                            <input id="maKh" type="text" placeholder="Nhập mã khách hàng" className="form-input" required />
                         </div>
                         <div className="p-2 w-1/2">
-                            <label htmlFor="nhomKh">Nhóm khách hàng</label>
-                            <input id="nhomKh" type="text" placeholder="Kh1" className="form-input" required />
+                            <label htmlFor="maKh">Nhóm khách hàng</label>
+                            <select className="form-select form-select-option">
+                                <option value="">KH01</option>
+                                <option value="">KH02</option>
+                            </select>
                         </div>
                         <div className="p-2 w-1/2">
-                            <label htmlFor="ctnPhoneNumber">Phone Number</label>
-                            <input id="ctnPhoneNumber" type="text" placeholder="0987654321" className="form-input" required />
+                            <label htmlFor="ctnPhoneNumber">Số điện thoại</label>
+                            <input id="ctnPhoneNumber" type="text" placeholder="Nhập số điện thoại" className="form-input" required />
                         </div>
                         <div className="w-1/2 p-2">
-                            <label htmlFor="ctnEmail">Email address</label>
-                            <input id="ctnEmail" type="email" placeholder="name@example.com" className="form-input" required />
+                            <label htmlFor="ctnEmail">Email </label>
+                            <input id="ctnEmail" type="email" placeholder="Nhập địa chỉ Email" className="form-input" required />
                         </div>
 
                         <div className="p-2 w-1/2">
-                            <label htmlFor="ctnAddress">Address</label>
-                            <input id="ctnAddress" type="text" placeholder="Viet Nam" className="form-input" required />
+                            <label htmlFor="ctnAddress">Địa chỉ cụ thể</label>
+                            <input id="ctnAddress" type="text" placeholder="Nhập địa chỉ" className="form-input" required />
                         </div>
                     </div>
                 </div>
@@ -70,30 +73,30 @@ const AddNew = () => {
                             <label htmlFor="note" className="ltr:mr-2 rtl:ml-2 w-1/3 mb-0">
                                 Ghi chú
                             </label>
-                            <textarea id="note" name="note" className="form-input absolute h-28 mt-2 flex-1" placeholder="Ghi chú" />
+                            <textarea id="note" name="note" className="form-input absolute h-28 mt-2 flex-1" placeholder="Nhập ghi chú" />
                         </div>
 
                         <div className="p-2 w-1/2">
                             <label htmlFor="ctnPhoneNumber">Ngày sinh</label>
-                            <input id="ctnPhoneNumber" type="date" placeholder="0987654321" className="form-input" required />
+                            <input id="ctnPhoneNumber" type="date" placeholder="Chọn ngày sinh" className="form-input" required />
                         </div>
                         <div className="w-1/2 p-2"></div>
                         <div className="w-1/2 p-2">
                             <label htmlFor="ctnEmail">Mã số thuê</label>
-                            <input id="ctnEmail" type="email" placeholder="name@example.com" className="form-input" required />
+                            <input id="ctnEmail" type="email" placeholder="Mã số thuế" className="form-input" required />
                         </div>
 
                         <div className="p-2 w-1/2">
                             <label htmlFor="ctnAddress">Tag</label>
-                            <input id="ctnAddress" type="text" placeholder="Viet Nam" className="form-input" required />
+                            <input id="ctnAddress" type="text" placeholder="" className="form-input" required />
                         </div>
                         <div className="p-2 w-1/2">
                             <label htmlFor="ctnAddress">Công nợ</label>
-                            <input id="ctnAddress" type="text" placeholder="Viet Nam" className="form-input" required />
+                            <input id="ctnAddress" type="text" placeholder="Nhập công nợ đầu kỳ" className="form-input" required />
                         </div>
                         <div className="p-2 w-1/2">
                             <label htmlFor="ctnAddress">Facebook</label>
-                            <input id="ctnAddress" type="text" placeholder="Viet Nam" className="form-input" required />
+                            <input id="ctnAddress" type="text" placeholder="Nhập link Facebook" className="form-input" required />
                         </div>
                     </div>
                 </div>

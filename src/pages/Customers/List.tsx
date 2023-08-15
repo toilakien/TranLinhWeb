@@ -1,6 +1,5 @@
 import Tippy from '@tippyjs/react';
 import React, { useEffect, useState } from 'react';
-import AnimateHeight from 'react-animate-height';
 import { IRootState, dispatch } from '../../store';
 import { getCustomer } from '../../store/slices/customer';
 import { useSelector } from 'react-redux';
@@ -8,13 +7,13 @@ import { getCustomerGroup } from '../../store/slices/groupCustomer';
 import Dropdown from '../../components/Dropdown';
 import { useNavigate } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
-import { AiFillSetting } from 'react-icons/ai';
-
+import moment from 'moment';
 const List = () => {
     const navigate = useNavigate();
 
     const { customers } = useSelector((state: IRootState) => state.customer);
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
+    console.log(customerGroups);
 
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
@@ -134,7 +133,7 @@ const List = () => {
                     <div className="dropdown">
                         <Dropdown
                             // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
                             button={
                                 <>
                                     Nhóm HK
@@ -147,25 +146,21 @@ const List = () => {
                             }
                         >
                             <ul className="!min-w-[170px]">
-                                <li>
-                                    <button type="button">Action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Another action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Something else here</button>
-                                </li>
-                                <li>
-                                    <button type="button">Separated link</button>
-                                </li>
+                                {customerGroups &&
+                                    customerGroups.map((e: any) => {
+                                        return (
+                                            <li key={e.customerGroupId}>
+                                                <button type="button">{e.customerGroupName}</button>
+                                            </li>
+                                        );
+                                    })}
                             </ul>
                         </Dropdown>
                     </div>
                     <div className="dropdown">
                         <Dropdown
                             // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
                             button={
                                 <>
                                     Trạng thái
@@ -196,7 +191,7 @@ const List = () => {
                     <div className="dropdown">
                         <Dropdown
                             // placement={`${isRtl ? 'bottom-start' : 'bottom-end'}`}
-                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
                             button={
                                 <>
                                     Ngày tạo
@@ -226,7 +221,7 @@ const List = () => {
                     </div>
                     <div className="dropdown">
                         <Dropdown
-                            btnClassName="btn btn-outline-dark btn-sm dropdown-toggle"
+                            btnClassName="btn btn-outline-dark btn-xl dropdown-toggle"
                             button={
                                 <>
                                     Bộ lọc khác
@@ -261,21 +256,14 @@ const List = () => {
                     className={'whitespace-nowrap table-hover'}
                     records={customers}
                     columns={[
-                        {
-                            accessor: '',
-                            title: (
-                                <button>
-                                    <AiFillSetting className="text-xl" />
-                                </button>
-                            ),
-                            sortable: false,
-                            titleStyle: { color: '#5772f0' },
-                        },
                         { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
                         { accessor: 'customerName', title: 'Tên khách hàng', sortable: true, cellsStyle: { color: '#5772f0' } },
-                        { accessor: 'email', title: 'Email', sortable: true },
                         { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
+                        { accessor: 'customerGroupName', title: 'Nhóm khách hàng', sortable: true },
                         { accessor: 'debt', title: 'Nợ hiện tại', sortable: true },
+                        { accessor: 'debt', title: 'Tổng chi tiêu', sortable: true },
+                        { accessor: 'debt', title: 'SL đơn hàng', sortable: true },
+                        { accessor: 'createdDate', title: 'Ngày tạo', sortable: true, render: ({ date }: any) => <span>{moment(date).format('MM/DD/YYYY')}</span> },
                         { accessor: 'statusName', title: 'Trạng thái', sortable: true },
                     ]}
                     highlightOnHover
