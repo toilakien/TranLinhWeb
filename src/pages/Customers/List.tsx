@@ -145,7 +145,7 @@ const List = () => {
                                 </>
                             }
                         >
-                            <ul className="!min-w-[170px]">
+                            <ul className="!min-w-[122px]">
                                 {customerGroups &&
                                     customerGroups.map((e: any) => {
                                         return (
@@ -172,18 +172,9 @@ const List = () => {
                                 </>
                             }
                         >
-                            <ul className="!min-w-[170px]">
+                            <ul className="!min-w-[122px]">
                                 <li>
                                     <button type="button">Action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Another action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Something else here</button>
-                                </li>
-                                <li>
-                                    <button type="button">Separated link</button>
                                 </li>
                             </ul>
                         </Dropdown>
@@ -203,18 +194,9 @@ const List = () => {
                                 </>
                             }
                         >
-                            <ul className="!min-w-[170px]">
+                            <ul className="!min-w-[122px]">
                                 <li>
                                     <button type="button">Action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Another action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Something else here</button>
-                                </li>
-                                <li>
-                                    <button type="button">Separated link</button>
                                 </li>
                             </ul>
                         </Dropdown>
@@ -233,18 +215,9 @@ const List = () => {
                                 </>
                             }
                         >
-                            <ul className="!min-w-[170px]">
+                            <ul className="!min-w-[122px]">
                                 <li>
                                     <button type="button">Action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Another action</button>
-                                </li>
-                                <li>
-                                    <button type="button">Something else here</button>
-                                </li>
-                                <li>
-                                    <button type="button">Separated link</button>
                                 </li>
                             </ul>
                         </Dropdown>
