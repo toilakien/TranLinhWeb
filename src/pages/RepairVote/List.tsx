@@ -126,7 +126,7 @@ const ListRepairVote = () => {
                         </div>
                     </div>
                 </div>
-                <div className="grid grid-cols-5 ltr:ml-auto rtl:mr-auto gap-3">
+                <div className="grid grid-cols-5 ltr:ml-auto rtl:mr-auto ">
                     <div className="md:flex-auto flex-1">
                         <select defaultValue="date" id="country" className="form-select text-white-dark">
                             <option value="date">Ngày nhận</option>
