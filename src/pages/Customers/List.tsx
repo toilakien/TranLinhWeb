@@ -4,18 +4,24 @@ import { IRootState, dispatch } from '../../store';
 import { getCustomer } from '../../store/slices/customer';
 import { useSelector } from 'react-redux';
 import { getCustomerGroup } from '../../store/slices/groupCustomer';
-import Dropdown from '../../components/Dropdown';
 import { useNavigate } from 'react-router-dom';
 import { DataTable, DataTableSortStatus } from 'mantine-datatable';
 import moment from 'moment';
 import { Dialog, Transition } from '@headlessui/react';
+import { AiFillSetting } from 'react-icons/ai';
 const List = () => {
     const navigate = useNavigate();
     const [addContactModal, setAddContactModal] = useState<any>(false);
     const { customers } = useSelector((state: IRootState) => state.customer);
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
-    console.log(customerGroups);
-
+    const convertCustomers =
+        customers &&
+        customers.map((e: any) => {
+            return {
+                ...e,
+                checkbox: <input type="checkbox" className="form-checkbox" />,
+            };
+        });
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
@@ -164,8 +170,20 @@ const List = () => {
             <div className="datatables">
                 <DataTable
                     className={'whitespace-nowrap table-hover'}
-                    records={customers}
+                    records={convertCustomers}
                     columns={[
+                        {
+                            accessor: '',
+                            title: <AiFillSetting className="text-xl text-[#4361EE] cursor-pointer" />,
+                            sortable: false,
+                            titleStyle: { color: '#5772f0' },
+                        },
+                        {
+                            accessor: 'checkbox',
+                            title: <input type="checkbox" className="form-checkbox" />,
+                            sortable: false,
+                            titleStyle: { color: '#5772f0' },
+                        },
                         { accessor: 'customerCode', title: 'Mã khách hàng', sortable: true },
                         { accessor: 'customerName', title: 'Tên khách hàng', sortable: true, cellsStyle: { color: '#5772f0' } },
                         { accessor: 'phoneNumber', title: 'Số điện thoại', sortable: true },
@@ -185,8 +203,6 @@ const List = () => {
                     onRecordsPerPageChange={setPageSize}
                     sortStatus={sortStatus}
                     onSortStatusChange={setSortStatus}
-                    selectedRecords={selectedRecords}
-                    onSelectedRecordsChange={setSelectedRecords}
                     minHeight={200}
                     paginationText={({ from, to, totalRecords }: any) => `Hiện thị  ${from} - ${to} của ${totalRecords} `}
                 />

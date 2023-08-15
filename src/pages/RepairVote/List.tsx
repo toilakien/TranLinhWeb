@@ -162,7 +162,7 @@ const ListRepairVote = () => {
                     columns={[
                         {
                             accessor: '',
-                            title: <AiFillSetting className="text-xl" />,
+                            title: <AiFillSetting className="text-xl text-[#4361EE] cursor-pointer" />,
                             sortable: false,
                             titleStyle: { color: '#5772f0' },
                         },
