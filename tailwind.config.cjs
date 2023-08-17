@@ -9,7 +9,7 @@ module.exports = {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: '#4361ee',
+                    DEFAULT: '#007aff',
                     light: '#eaf1ff',
                     'dark-light': 'rgba(67,97,238,.15)',
                 },
@@ -34,7 +34,7 @@ module.exports = {
                     'dark-light': 'rgba(226,160,63,.15)',
                 },
                 info: {
-                    DEFAULT: '#2196f3',
+                    DEFAULT: '#70d7ca',
                     light: '#e7f7ff',
                     'dark-light': 'rgba(33,150,243,.15)',
                 },
