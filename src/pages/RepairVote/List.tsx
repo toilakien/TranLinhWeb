@@ -156,6 +156,11 @@ const ListRepairVote = () => {
             </div>
             <div className="datatables">
                 <DataTable
+                    sx={{
+                        'thead tr': {
+                            background: '#f2f9ff',
+                        },
+                    }}
                     highlightOnHover
                     className={`${isRtl ? 'whitespace-nowrap table-hover' : 'whitespace-nowrap table-hover'}`}
                     records={recordsData}
