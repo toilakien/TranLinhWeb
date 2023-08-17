@@ -3,7 +3,7 @@ table > tbody > tr > td {
     @apply !py-3 !px-4 text-sm;
 }
 table > thead > tr > th.mantine-187dsit {
-    background-color: rgb(224 230 237 / 0.3);
+    background-color: 'rgb(224 230 237 / 0.3)';
 }
 .datatables table tbody tr {
     @apply bg-white dark:!border-[#191e3a] dark:bg-black;
@@ -27,7 +27,10 @@ table tr .mantine-Checkbox-root {
     @apply !border !border-solid !border-[#f6f7fa] dark:!border-[#191e3a];
 }
 .datatables .table-compact table thead {
-    background-color: #f6f7fa;
+    background-color: '#f2f9ff';
+}
+.datatables .table-compact table thead tr {
+    background-color: '#f2f9ff';
 }
 .datatables .table-bordered table tbody {
     background-color: #fff;
