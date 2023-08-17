@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import AuthGuard from '../utils/route-guard/AuthGuard';
 import DefaultLayout from '../components/Layouts/DefaultLayout';
-import BlankLayout from '../components/Layouts/BlankLayout';
 const Index = lazy(() => import('../pages/Index'));
 const Tabs = lazy(() => import('../pages/Components/Tabs'));
 const Accordians = lazy(() => import('../pages/Components/Accordians'));
@@ -43,23 +42,15 @@ const ERROR404 = lazy(() => import('../pages/Pages/Error404'));
 const ERROR500 = lazy(() => import('../pages/Pages/Error500'));
 const ERROR503 = lazy(() => import('../pages/Pages/Error503'));
 const Maintenence = lazy(() => import('../pages/Pages/Maintenence'));
-const LoginBoxed = lazy(() => import('../pages/Authentication/LoginBoxed'));
-const RegisterBoxed = lazy(() => import('../pages/Authentication/RegisterBoxed'));
-const UnlockBoxed = lazy(() => import('../pages/Authentication/UnlockBox'));
-const RecoverIdBoxed = lazy(() => import('../pages/Authentication/RecoverIdBox'));
-const LoginCover = lazy(() => import('../pages/Authentication/LoginCover'));
-const RegisterCover = lazy(() => import('../pages/Authentication/RegisterCover'));
-const RecoverIdCover = lazy(() => import('../pages/Authentication/RecoverIdCover'));
-const UnlockCover = lazy(() => import('../pages/Authentication/UnlockCover'));
-const About = lazy(() => import('../pages/About'));
-const Error = lazy(() => import('../components/Error'));
+
 const Charts = lazy(() => import('../pages/Charts'));
 //product
 const AddNewProduct = lazy(() => import('../pages/Products/AddNew'));
 const ListProduct = lazy(() => import('../pages/Products/List'));
 //customer
 const ListCustomer = lazy(() => import('../pages/Customers/List'));
-const AddCustomer = lazy(() => import('../pages/Customers/AddNew'));
+//customerGroup
+const ListCustomerGroup = lazy(() => import('../pages/customerGroup/List'));
 
 //repairVotes
 
@@ -93,6 +84,11 @@ const MainRoutes = {
         {
             path: '/customer/list',
             element: <ListCustomer />,
+        },
+        //customerGroup
+        {
+            path: '/customerGroup/list',
+            element: <ListCustomerGroup />,
         },
         //repairVote
         {
