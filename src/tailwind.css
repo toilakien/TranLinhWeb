@@ -93,12 +93,13 @@
     }
     .sidebar .nav-item > button.active,
     .sidebar .nav-item > a.active {
-        @apply bg-[#000]/[0.08] text-black dark:bg-[#181f32] dark:text-white-dark;
+        @apply bg-[#007aff] text-black dark:bg-[#181f32] dark:text-white-dark;
     }
 
     .sidebar .nav-item > button.active > div > span,
     .sidebar .nav-item > a.active > div > span {
         @apply dark:!text-white-dark;
+        @apply text-white;
     }
 
     .sidebar ul.sub-menu li button,
@@ -115,7 +116,12 @@
     .sidebar .nav-item button div:first-child svg {
         @apply w-5 h-5 text-black/50 dark:text-white/50;
     }
-
+    .sidebar .nav-item .active div:first-child svg {
+        @apply w-5 h-5 text-white dark:text-white/50;
+    }
+    .sidebar .nav-item .active div:last-child svg {
+        @apply w-5 h-5 text-white dark:text-white/50;
+    }
     .main-container .main-content {
         @apply transition-all duration-300 lg:ltr:ml-[260px] lg:rtl:mr-[260px];
     }
