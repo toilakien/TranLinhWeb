@@ -83,7 +83,7 @@ const AddRepairVote = () => {
 
     const dispatch = useDispatch();
     useEffect(() => {
-        dispatch(setPageTitle('Basic Table'));
+        dispatch(setPageTitle('Thêm dịch vụ sửa chữa'));
     });
     const [page, setPage] = useState(1);
     const PAGE_SIZES = [10, 20, 30, 50, 100];
