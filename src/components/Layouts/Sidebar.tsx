@@ -231,6 +231,32 @@ const Sidebar = () => {
                                     </ul>
                                 </AnimateHeight>
                             </li>
+                            <li className="menu nav-item">
+                                <button
+                                    type="button"
+                                    className={`${currentMenu === 'pricePolicyManagement' ? 'active' : ''} nav-link group w-full`}
+                                    onClick={() => toggleMenu('pricePolicyManagement')}
+                                >
+                                    <div className="flex items-center">
+                                        <GiAutoRepair />
+                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('Quản lý chính sách giá')}</span>
+                                    </div>
+
+                                    <div className={currentMenu === 'pricePolicyManagement' ? 'rotate-90' : 'rtl:rotate-180'}>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 5L15 12L9 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </div>
+                                </button>
+
+                                <AnimateHeight duration={300} height={currentMenu === 'pricePolicyManagement' ? 'auto' : 0}>
+                                    <ul className="sub-menu text-gray-500">
+                                        <li>
+                                            <NavLink to="/pricePolicyManagement/list">{t('list')}</NavLink>
+                                        </li>
+                                    </ul>
+                                </AnimateHeight>
+                            </li>
                         </ul>
                     </PerfectScrollbar>
                 </div>

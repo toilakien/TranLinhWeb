@@ -56,6 +56,8 @@ const ListCustomerGroup = lazy(() => import('../pages/customerGroup/List'));
 
 const RepairVotes = lazy(() => import('../pages/RepairVote/List'));
 const AddRepairVotes = lazy(() => import('../pages/RepairVote/Add'));
+//chính sách giá
+const ListPricePolicyManagement = lazy(() => import('../pages/PricePolicyManagement/List'));
 
 const MainRoutes = {
     path: '/',
@@ -89,6 +91,11 @@ const MainRoutes = {
         {
             path: '/customerGroup/list',
             element: <ListCustomerGroup />,
+        },
+        // chính sách giá
+        {
+            path: '/pricePolicyManagement/list',
+            element: <ListPricePolicyManagement />,
         },
         //repairVote
         {

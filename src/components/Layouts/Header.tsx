@@ -10,7 +10,8 @@ import Dropdown from '../Dropdown';
 import useAuth from '../../hooks/useAuth';
 
 const Header = () => {
-    const { logout } = useAuth();
+    const { logout, user } = useAuth();
+
     const handleLogout = () => {
         logout();
     };
@@ -19,12 +20,16 @@ const Header = () => {
 
     function titleScreen(text: any) {
         switch (text) {
+            case '':
+                return 'Tổng quan';
             case 'customer':
                 return 'Danh sách khách hàng';
             case 'repairVote':
                 return 'Phiếu sửa chữa';
             case 'customerGroup':
                 return 'Nhóm khách hàng';
+            case 'pricePolicyManagement':
+                return 'Quản lý chính sách giá';
             default:
                 break;
         }
@@ -475,12 +480,12 @@ const Header = () => {
                                             <img className="rounded-md w-10 h-10 object-cover" src="/assets/images/user-profile.jpeg" alt="userProfile" />
                                             <div className="ltr:pl-4 rtl:pr-4">
                                                 <h4 className="text-base">
-                                                    John Doe
+                                                    {user && user.fullName}
                                                     <span className="text-xs bg-success-light rounded text-success px-1 ltr:ml-2 rtl:ml-2">Pro</span>
                                                 </h4>
-                                                <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white">
+                                                {/* <button type="button" className="text-black/60 hover:text-primary dark:text-dark-light/60 dark:hover:text-white">
                                                     johndoe@gmail.com
-                                                </button>
+                                                </button> */}
                                             </div>
                                         </div>
                                     </li>
