@@ -169,6 +169,11 @@ const List = () => {
             </div>
             <div className="datatables ">
                 <DataTable
+                    sx={{
+                        'thead tr': {
+                            background: '#f2f9ff',
+                        },
+                    }}
                     className={'whitespace-nowrap table-hover'}
                     records={convertCustomers}
                     columns={[

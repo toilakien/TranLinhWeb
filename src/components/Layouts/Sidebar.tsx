@@ -191,7 +191,7 @@ const Sidebar = () => {
                                                 fill="currentColor"
                                             />
                                         </svg>
-                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('customerGroup')}</span>
+                                        <span className="ltr:pl-3 rtl:pr-3 text-black dark:text-[#506690] dark:group-hover:text-white-dark">{t('Nhóm khách hàng')}</span>
                                     </div>
 
                                     <div className={currentMenu === 'customerGroup' ? 'rotate-90' : 'rtl:rotate-180'}>

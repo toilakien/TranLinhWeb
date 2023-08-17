@@ -22,7 +22,36 @@ const List = () => {
         dispatch(setPageTitle('Danh sách phiếu sửa chữa'));
     });
     const { customerGroups } = useSelector((state: IRootState) => state.customerGroup);
-
+    const exampleCustomerGroup = [
+        {
+            customerGroupId: '1',
+            customerGroupName: 'Kiên',
+            note: 'Không có mô tả',
+            chinhsach: 'Khách lẻ',
+            sl: '1204',
+        },
+        {
+            customerGroupId: '1',
+            customerGroupName: 'Kiên',
+            note: 'Không có mô tả',
+            chinhsach: 'Khách lẻ',
+            sl: '1204',
+        },
+        {
+            customerGroupId: '1',
+            customerGroupName: 'Kiên',
+            note: 'Không có mô tả',
+            chinhsach: 'Khách lẻ',
+            sl: '1204',
+        },
+        {
+            customerGroupId: '1',
+            customerGroupName: 'Kiên',
+            note: 'Không có mô tả',
+            chinhsach: 'Khách lẻ',
+            sl: '1204',
+        },
+    ];
     const isRtl = useSelector((state: IRootState) => state.themeConfig.rtlClass) === 'rtl' ? true : false;
 
     const [page, setPage] = useState(1);
@@ -71,13 +100,13 @@ const List = () => {
                     }}
                     highlightOnHover
                     className={`${isRtl ? 'whitespace-nowrap table-hover' : 'whitespace-nowrap table-hover'}`}
-                    records={customerGroups}
+                    records={exampleCustomerGroup}
                     columns={[
                         { accessor: 'customerGroupId', title: 'Mã nhóm', sortable: true },
                         { accessor: 'customerGroupName', title: 'Tên nhóm', sortable: true },
                         { accessor: 'note', title: 'Mô tả', sortable: true },
-                        { accessor: 'status', title: 'Chính sách giá', sortable: true },
-                        { accessor: 'status', title: 'Số lượng khách hàng', sortable: true },
+                        { accessor: 'chinhsach', title: 'Chính sách giá', sortable: true },
+                        { accessor: 'sl', title: 'Số lượng khách hàng', sortable: true },
                     ]}
                     totalRecords={10}
                     recordsPerPage={5}

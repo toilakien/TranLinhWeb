@@ -6,7 +6,8 @@
 }
 
 .form-checkbox {
-    border: 1px solid #4361ee;
+    border: 1px solid #8a96cd;
+    /* margin-right: 10px; */
 }
 /* .form-checkbox:focus {
     outline: max(2px, 0.15em) solid #4361ee;
